@@ -1,0 +1,13 @@
+{
+  "name": "pruebas-simulador-contable",
+  "private": true,
+  "description": "Pruebas automáticas y análisis estático del Simulador Contable Chile.",
+  "scripts": {
+    "lint": "node lint.js",
+    "test": "node probar.js"
+  },
+  "devDependencies": {
+    "eslint": "^9.39.5",
+    "playwright-core": "^1.56.1"
+  }
+}

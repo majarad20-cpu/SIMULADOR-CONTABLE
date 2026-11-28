@@ -1,0 +1,528 @@
+/* Simulador Contable Chile — estilos integrados sobre las variables de tema de Contabilidad Completa */
+
+.sim-ribbon {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+  padding: 10px 14px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+}
+.sim-ribbon-izq {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  min-width: 0;
+}
+.sim-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  background: var(--accent-soft);
+  color: var(--accent);
+  white-space: nowrap;
+}
+.sim-badge.warn {
+  background: var(--warn-bg);
+  color: var(--warn-fg);
+}
+.sim-badge.ok {
+  background: var(--ok-bg);
+  color: var(--ok-fg);
+}
+.sim-ribbon-info {
+  font-size: 12.5px;
+  color: var(--muted);
+}
+.sim-ribbon-acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+.sim-ribbon .btn {
+  padding: 5px 11px;
+  font-size: 12.5px;
+}
+
+/* HUD flotante / persistente cuando hay un caso práctico en curso */
+.sim-hud {
+  background: var(--surface);
+  border: 1px solid var(--accent);
+  border-radius: 10px;
+  padding: 14px 16px;
+  display: grid;
+  gap: 10px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+}
+.sim-hud-cab {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px 14px;
+}
+.sim-hud-titulo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.sim-hud-titulo strong {
+  font-size: 14.5px;
+}
+.sim-hud-barra {
+  height: 7px;
+  background: var(--surface-2);
+  border-radius: 99px;
+  overflow: hidden;
+}
+.sim-hud-barra > i {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+  transition: width 0.25s ease;
+}
+.sim-hud-cuerpo {
+  display: grid;
+  gap: 10px;
+}
+.sim-hud-enunciado {
+  font-size: 13px;
+  color: var(--fg);
+  background: var(--surface-2);
+  padding: 10px 12px;
+  border-radius: 6px;
+  line-height: 1.5;
+}
+.sim-pasos {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+.sim-paso {
+  display: grid;
+  grid-template-columns: 22px minmax(0, 1fr) auto;
+  gap: 8px;
+  align-items: start;
+  padding: 7px 10px;
+  border-radius: 6px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  font-size: 13px;
+}
+.sim-paso.ok {
+  background: var(--ok-bg);
+  border-color: color-mix(in srgb, var(--ok-fg) 30%, transparent);
+}
+.sim-paso-ico {
+  font-weight: 700;
+  text-align: center;
+  line-height: 1.4;
+}
+.sim-paso.ok .sim-paso-ico {
+  color: var(--ok-fg);
+}
+.sim-paso:not(.ok) .sim-paso-ico {
+  color: var(--muted);
+}
+.sim-paso-det {
+  display: block;
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 2px;
+}
+.sim-paso.ok .sim-paso-det {
+  color: var(--ok-fg);
+}
+.sim-pista-box,
+.sim-solucion-box {
+  padding: 10px 12px;
+  border-radius: 6px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.sim-pista-box {
+  background: var(--warn-bg);
+  color: var(--warn-fg);
+}
+.sim-solucion-box {
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+}
+.sim-solucion-box pre {
+  margin: 8px 0 0;
+  font-family: var(--font-num);
+  font-size: 12px;
+  white-space: pre-wrap;
+  background: var(--surface);
+  padding: 10px;
+  border-radius: 6px;
+  border: 1px solid var(--line);
+}
+
+/* Centro del Simulador (Hub) */
+.sim-hero {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 20px 22px;
+  display: grid;
+  gap: 14px;
+}
+.sim-hero-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 14px;
+}
+.sim-hero h1 {
+  font-size: 24px;
+  letter-spacing: -0.015em;
+}
+.sim-hero p {
+  color: var(--muted);
+  font-size: 13.5px;
+  max-width: 72ch;
+}
+.sim-kpis {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+  gap: 10px;
+}
+.sim-kpi {
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 12px 14px;
+  display: grid;
+  gap: 3px;
+}
+.sim-kpi span {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+}
+.sim-kpi strong {
+  font: 600 20px var(--font-num);
+  font-variant-numeric: tabular-nums;
+}
+.sim-kpi small {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.sim-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 14px;
+}
+.sim-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.sim-card:hover {
+  border-color: color-mix(in srgb, var(--accent) 55%, var(--line));
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.04);
+}
+.sim-card.activa {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px var(--accent);
+}
+.sim-card-cab {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+}
+.sim-card h3 {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.3;
+}
+.sim-card-meta {
+  font-size: 12px;
+  color: var(--muted);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+}
+.sim-card-desc {
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.45;
+  flex: 1;
+}
+.sim-card-pie {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin-top: 4px;
+}
+.sim-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.sim-tag {
+  font-size: 11px;
+  padding: 2px 7px;
+  border-radius: 4px;
+  background: var(--surface-2);
+  color: var(--muted);
+  border: 1px solid var(--line);
+}
+
+.sim-accesos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* Pestañas del simulador */
+.sim-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 8px;
+}
+.sim-tab {
+  font: 500 13.5px var(--font-ui);
+  padding: 7px 14px;
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--fg);
+  cursor: pointer;
+  transition: background 0.12s ease, border-color 0.12s ease;
+}
+.sim-tab:hover {
+  background: var(--surface-2);
+}
+.sim-tab[aria-selected="true"] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-fg);
+}
+
+/* Escenarios What-If */
+.sim-lab {
+  display: grid;
+  grid-template-columns: minmax(280px, 370px) minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+@media (max-width: 960px) {
+  .sim-lab {
+    grid-template-columns: 1fr;
+  }
+}
+.sim-controles {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 16px;
+  display: grid;
+  gap: 12px;
+}
+.sim-campo {
+  display: grid;
+  gap: 4px;
+}
+.sim-campo-cab {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+.sim-campo-cab strong {
+  font: 600 13px var(--font-num);
+  color: var(--fg);
+}
+.sim-campo input[type="range"] {
+  width: 100%;
+  padding: 0;
+  border: none;
+  background: transparent;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+.sim-campo-doble {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.sim-resultados {
+  display: grid;
+  gap: 14px;
+  min-width: 0;
+}
+
+/* Comparador de regímenes */
+.sim-comp-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+}
+.sim-reg-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 14px 16px;
+  display: grid;
+  gap: 8px;
+}
+.sim-reg-card.mejor {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px var(--accent);
+}
+.sim-reg-card h3 {
+  margin: 0;
+  font-size: 14.5px;
+}
+.sim-reg-total {
+  font: 700 22px var(--font-num);
+  font-variant-numeric: tabular-nums;
+}
+.sim-reg-lista {
+  display: grid;
+  gap: 4px;
+  font-size: 12.5px;
+  border-top: 1px solid var(--line);
+  padding-top: 8px;
+}
+.sim-reg-fila {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+.sim-reg-fila span {
+  color: var(--muted);
+}
+.sim-reg-fila b {
+  font-family: var(--font-num);
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+/* Barras de gráficos simples y nítidas */
+.sim-barras {
+  display: grid;
+  gap: 9px;
+}
+.sim-barra-item {
+  display: grid;
+  gap: 4px;
+}
+.sim-barra-etq {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 12.5px;
+}
+.sim-barra-etq b {
+  font-family: var(--font-num);
+  font-variant-numeric: tabular-nums;
+}
+.sim-barra-pista {
+  height: 11px;
+  background: var(--surface-2);
+  border-radius: 99px;
+  overflow: hidden;
+}
+.sim-barra-relleno {
+  height: 100%;
+  background: var(--accent);
+  border-radius: 99px;
+  transition: width 0.2s ease;
+}
+.sim-barra-relleno.sec {
+  background: color-mix(in srgb, var(--fg) 48%, var(--surface));
+}
+.sim-barra-relleno.warn {
+  background: #c98a00;
+}
+.sim-barra-relleno.neg {
+  background: var(--neg);
+}
+
+.sim-nota-legal {
+  font-size: 12.5px;
+  color: var(--muted);
+  background: var(--surface-2);
+  border-left: 3px solid var(--accent);
+  padding: 10px 12px;
+  border-radius: 0 6px 6px 0;
+  line-height: 1.45;
+}
+
+/* Filtros de nivel en Casos */
+.sim-filtros {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+.sim-nivel {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  color: var(--muted);
+}
+.sim-nivel.n1 { background: var(--ok-bg); color: var(--ok-fg); }
+.sim-nivel.n2 { background: var(--accent-soft); color: var(--accent); }
+.sim-nivel.n3 { background: var(--warn-bg); color: var(--warn-fg); }
+.sim-nivel.n4 { background: color-mix(in srgb, var(--neg) 14%, var(--surface)); color: var(--neg); }
+
+.sim-modal-fondo {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1100;
+  padding: 16px;
+}
+.sim-modal {
+  width: min(520px, 100%);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 20px;
+  display: grid;
+  gap: 12px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.22);
+}
+
+@media print {
+  .sim-ribbon, .sim-hud { display: none !important; }
+}
